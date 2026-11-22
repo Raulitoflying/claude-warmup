@@ -3,9 +3,10 @@ name: Claude warm-up
 on:
   schedule:
     # Daily, Vancouver / B.C. Pacific Time (permanent UTC-7 since 2026).
-    # Two runs only: morning start + noon for afternoon-heavy use (saves quota vs 3x).
+    # Three runs spaced ~5h apart for continuous daytime coverage.
     - cron: "0 12 * * *" # 5:00 AM PCT
-    - cron: "0 19 * * *" # 12:00 PM PCT
+    - cron: "0 17 * * *" # 10:00 AM PCT
+    - cron: "0 22 * * *" # 3:00 PM PCT
   workflow_dispatch:
 
 jobs:
