@@ -3,10 +3,9 @@ name: Claude warm-up
 on:
   schedule:
     # Daily, Vancouver / B.C. Pacific Time (permanent UTC-7 since 2026).
-    # B.C. no longer falls back to PST; keep these UTC crons year-round.
-    - cron: "0 13 * * *" # 6:00 AM PCT
-    - cron: "0 18 * * *" # 11:00 AM PCT
-    - cron: "0 23 * * *" # 4:00 PM PCT
+    # Two runs only: morning start + noon for afternoon-heavy use (saves quota vs 3x).
+    - cron: "0 12 * * *" # 5:00 AM PCT
+    - cron: "0 19 * * *" # 12:00 PM PCT
   workflow_dispatch:
 
 jobs:
