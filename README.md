@@ -12,16 +12,16 @@ This uses your Claude Code subscription login token, not an Anthropic API key, w
 
 The workflow runs every day (including weekends) at:
 
-- 5:00 AM Vancouver → anchors a window until ~10:00 AM
-- 10:00 AM Vancouver → anchors a window until ~3:00 PM
-- 3:00 PM Vancouver → anchors a window until ~8:00 PM
+- 8:30 AM Vancouver → anchors a window until ~1:30 PM
+- 1:30 PM Vancouver → anchors a window until ~6:30 PM
+- 6:30 PM Vancouver → anchors a window until ~11:30 PM
 
 GitHub Actions uses UTC. B.C. now keeps Pacific Time year-round at UTC-7 (no November fall-back), so these crons stay fixed:
 
 ```yaml
-- cron: "0 12 * * *" # 5:00 AM PCT
-- cron: "0 17 * * *" # 10:00 AM PCT
-- cron: "0 22 * * *" # 3:00 PM PCT
+- cron: "30 15 * * *" # 8:30 AM PCT
+- cron: "30 20 * * *" # 1:30 PM PCT
+- cron: "30 1 * * *" # 6:30 PM PCT
 ```
 
 Each successful run starts (or restarts) your ~5-hour Claude Code session for the same subscription account as `CLAUDE_CODE_OAUTH_TOKEN`. It does not keep Current session permanently “on” in Settings — after ~5 hours the UI goes back to “Starts when a message is sent” until the next counted message.
