@@ -1,6 +1,6 @@
 # Claude Warm-up
 
-Tiny manual and scheduled warm-up for Claude Code usage windows.
+Tiny dispatched warm-up for Claude Code usage windows.
 
 The goal is to send one minimal Claude Code request before or during work so the 5-hour usage window is already active when you need it.
 
@@ -10,21 +10,15 @@ This uses your Claude Code subscription login token, not an Anthropic API key, w
 
 ## Schedule
 
-The workflow runs every day (including weekends) at:
+GitHub Actions has no cron. A late scheduled run still counts as a message, and once the previous window has closed it opens a new 5-hour window at the wrong time. The on-time run then lands inside that window and cannot move the reset.
+
+A Cursor Automation dispatches this workflow every day (including weekends) at:
 
 - 8:30 AM Vancouver → anchors a window until ~1:30 PM
 - 1:30 PM Vancouver → anchors a window until ~6:30 PM
 - 6:30 PM Vancouver → anchors a window until ~11:30 PM
 
-GitHub Actions uses UTC. B.C. now keeps Pacific Time year-round at UTC-7 (no November fall-back), so these crons stay fixed:
-
-```yaml
-- cron: "30 15 * * *" # 8:30 AM PCT
-- cron: "30 20 * * *" # 1:30 PM PCT
-- cron: "30 1 * * *" # 6:30 PM PCT
-```
-
-Each successful run starts (or restarts) your ~5-hour Claude Code session for the same subscription account as `CLAUDE_CODE_OAUTH_TOKEN`. It does not keep Current session permanently “on” in Settings — after ~5 hours the UI goes back to “Starts when a message is sent” until the next counted message.
+Times are Pacific, UTC-7 year-round. A run anchors the window only when it is the first counted message after the previous window has closed. A run while a window is already open only spends a little usage; the reset time stays where that first message put it. After about 5 hours, Settings goes back to “Starts when a message is sent” until the next counted message.
 
 You can also run it manually from GitHub Actions with `Run workflow`.
 
